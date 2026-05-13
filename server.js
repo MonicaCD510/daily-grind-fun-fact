@@ -9,7 +9,11 @@ app.get('/api/fun-fact', async (req, res) => {
   try {
     const response = await axios.get('https://uselessfacts.jsph.pl/api/v2/facts/random');
 
-    res.json(response.data);
+    const funFact = response.data.text;
+
+    res.json({
+      fact: funFact
+    });
   } catch (error) {
     console.error('Error fetching fact:', error.message);
 
